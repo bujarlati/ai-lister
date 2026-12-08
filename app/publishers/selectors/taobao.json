@@ -1,0 +1,38 @@
+{
+  "_说明": "淘宝卖家后台元素候选选择器。后台改版频繁，以下为初始猜测，首次运行前请用 `python -m scripts.inspect taobao` 打开页面，用 Playwright Inspector 校准后填入。每个字段可放多个候选，按顺序尝试。",
+  "publish_url": "https://item.upload.taobao.com/sell/v2/publish.htm",
+  "publish_url_with_cat": "https://item.upload.taobao.com/sell/v2/publish.htm?catId={cat_id}",
+  "login_check_url": "https://myseller.taobao.com/home.htm",
+  "login_page_keywords": ["login.taobao.com", "login.htm"],
+
+  "title": [
+    "input[placeholder*='标题']",
+    "#struct-title input",
+    "[id*='title'] input"
+  ],
+  "main_images_input": [
+    "#struct-mainImagesGroup input[type=file]",
+    "[id*='mainImage'] input[type=file]",
+    "input[type=file][accept*='image']"
+  ],
+  "selling_points": [
+    "textarea[placeholder*='卖点']",
+    "[id*='sellPoint'] textarea"
+  ],
+  "description": [
+    "[id*='desc'] [contenteditable=true]",
+    "[id*='description'] textarea"
+  ],
+  "price": [
+    "input[placeholder*='价格']",
+    "[id*='price'] input"
+  ],
+  "stock": [
+    "input[placeholder*='库存']",
+    "[id*='quantity'] input"
+  ],
+  "submit_button": [
+    "button:has-text('提交宝贝信息')",
+    "button:has-text('发布')"
+  ]
+}

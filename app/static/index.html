@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>AI 多平台上架助手</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header>
+  <h1>AI 多平台上架助手</h1>
+  <span id="meta"></span>
+</header>
+<main>
+  <aside>
+    <form id="uploadForm">
+      <h3>新建商品</h3>
+      <input type="file" name="files" accept="image/*" multiple required />
+      <div id="pfChecks" class="checks"></div>
+      <textarea name="hint" rows="3" placeholder="补充信息（可选）：面料成分、尺码范围、价格带、品牌等，越准确生成越好"></textarea>
+      <button type="submit" id="uploadBtn">上传并 AI 生成</button>
+    </form>
+    <h3>商品列表</h3>
+    <ul id="list"></ul>
+  </aside>
+
+  <section id="editor" class="hidden">
+    <div class="row between">
+      <h2><input id="name" class="title-input" /></h2>
+      <span id="status" class="badge"></span>
+    </div>
+    <div id="images" class="images"></div>
+    <div id="warnings"></div>
+
+    <h3>商品属性</h3>
+    <div id="attrs" class="grid"></div>
+
+    <h3>SKU（颜色 / 尺码 / 价格 / 库存）</h3>
+    <table id="skus"><thead><tr><th>颜色</th><th>尺码</th><th>价格</th><th>库存</th><th>编码</th><th></th></tr></thead><tbody></tbody></table>
+    <button id="addSku" class="ghost">+ 添加 SKU</button>
+    <button id="genSku" class="ghost">按颜色×尺码批量生成</button>
+
+    <h3>各平台文案</h3>
+    <div id="tabs" class="tabs"></div>
+    <div id="listing"></div>
+
+    <div class="actions">
+      <button id="saveBtn">保存修改</button>
+      <button id="regenBtn" class="ghost">重新生成文案</button>
+      <button id="approveBtn">审核通过</button>
+      <span class="sep"></span>
+      <span id="pubChecks" class="checks"></span>
+      <button id="publishBtn" class="primary">一键上架</button>
+    </div>
+
+    <h3>上架记录</h3>
+    <div id="logs"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
